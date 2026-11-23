@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PROPO MOBILE — Επιστροφή από PayPal Live</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#0c1323;color:#f5faff;min-height:95vh;margin:0;display:grid;place-items:center}
+main{max-width:390px;padding:30px;text-align:center}h1{color:#42dce6;font-size:1.6rem}p{line-height:1.6}
+a{display:block;background:#146a85;color:white;text-decoration:none;border-radius:12px;padding:16px;margin-top:24px;font-weight:700}
+small{display:block;margin-top:20px;color:#bac9d6}
+</style>
+</head>
+<body>
+<main>
+<h1>PROPO MOBILE</h1>
+<p>Επιστροφή στην εφαρμογή για ασφαλή επαλήθευση της πραγματικής πληρωμής PayPal.</p>
+<a id="open" href="propo-mobile-manol://paypal/return">Άνοιγμα PROPO MOBILE</a>
+<small>Η επιστροφή δεν αποτελεί απόδειξη πληρωμής. Μόνο ο ιδιωτικός server εγκρίνει την ενεργοποίηση.</small>
+</main>
+<script>
+(function(){
+  var cancel=new URLSearchParams(location.search).get('status')==='cancel';
+  var route='propo-mobile-manol://paypal/'+(cancel?'cancel':'return');
+  document.getElementById('open').href=route;
+  if(cancel) document.querySelector('p').textContent='Η επιστροφή από το PayPal δεν επιβεβαιώνει χρέωση. Η διαδικασία ακυρώθηκε. Επιστροφή στην εφαρμογή χωρίς ενεργοποίηση.';
+  // Auto-attempt. Browser policy may require the explicit button above.
+  location.replace(route);
+}());
+</script>
+</body>
+</html>
