@@ -17,21 +17,28 @@ small{display:block;margin-top:20px;color:#bac9d6}
 <main>
 <h1>PROPO MOBILE</h1>
 <p>Επιστροφή στην εφαρμογή για ασφαλή επαλήθευση της πραγματικής πληρωμής PayPal.</p>
+<a id="open-release" href="intent://paypal/return#Intent;scheme=propo-mobile;package=com.propo.mobile;end">Άνοιγμα PROPO MOBILE</a>
+<details style="margin-top:24px;color:#bac9d6"><summary>Παλαιές εκδόσεις (QA / MANOL)</summary>
 <a id="open-funnel" href="intent://paypal/return#Intent;scheme=propo-mobile-funnelqa;package=com.propo.mobile.funnelqa;end">Άνοιγμα PROPO MOBILE — Funnel QA</a>
 <a id="open" href="propo-mobile-manol://paypal/return">Άνοιγμα PROPO MOBILE — MANOL</a>
-<small>Επίλεξε την ίδια εφαρμογή από την οποία ξεκίνησες την πληρωμή. Αν δεν ανοίξει, επέστρεψε χειροκίνητα σε αυτή και έλεγξε την εκκρεμή παραγγελία. Μην ξεκινήσεις νέα αγορά.</small>
+</details>
+<small>Γίνεται προσπάθεια αυτόματης επιστροφής στο PROPO MOBILE. Αν ο browser δεν ανοίξει την εφαρμογή, πάτησε το κύριο κουμπί. Για παλαιά έκδοση, χρησιμοποίησε το αντίστοιχο κουμπί. Μην ξεκινήσεις νέα αγορά.</small>
 <small>Η επιστροφή δεν αποτελεί απόδειξη πληρωμής. Μόνο ο ιδιωτικός server εγκρίνει την ενεργοποίηση.</small>
 </main>
 <script>
 (function(){
   var cancel=new URLSearchParams(location.search).get('status')==='cancel';
   var action=cancel?'cancel':'return';
+  document.getElementById('open-release').href='intent://paypal/'+action+'#Intent;scheme=propo-mobile;package=com.propo.mobile;end';
   document.getElementById('open').href='propo-mobile-manol://paypal/'+action;
   document.getElementById('open-funnel').href='intent://paypal/'+action+'#Intent;scheme=propo-mobile-funnelqa;package=com.propo.mobile.funnelqa;end';
   if(cancel) document.querySelector('p').textContent='Η επιστροφή από το PayPal δεν επιβεβαιώνει χρέωση. Η διαδικασία ακυρώθηκε. Επιστροφή στην εφαρμογή χωρίς ενεργοποίηση.';
-  // Two installed QA packages can coexist. Require an explicit selection
-  // rather than automatically opening the wrong package. No payment proof
-  // or provider order parameters are passed to either app.
+  // The distribution app is the default target. Legacy packages retain manual links.
+  // No provider parameters or payment proof are forwarded. Do not auto-launch on cancel.
+  // Browsers may block a script-driven navigation; the main link is the fallback.
+  if(!cancel && /Android/i.test(navigator.userAgent)) {
+    try { location.replace('propo-mobile://paypal/return'); } catch (_) {}
+  }
 }());
 </script>
 </body>
