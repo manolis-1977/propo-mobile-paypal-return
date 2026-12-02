@@ -17,17 +17,21 @@ small{display:block;margin-top:20px;color:#bac9d6}
 <main>
 <h1>PROPO MOBILE</h1>
 <p>Επιστροφή στην εφαρμογή για ασφαλή επαλήθευση της πραγματικής πληρωμής PayPal.</p>
-<a id="open" href="propo-mobile-manol://paypal/return">Άνοιγμα PROPO MOBILE</a>
+<a id="open-funnel" href="intent://paypal/return#Intent;scheme=propo-mobile-funnelqa;package=com.propo.mobile.funnelqa;end">Άνοιγμα PROPO MOBILE — Funnel QA</a>
+<a id="open" href="propo-mobile-manol://paypal/return">Άνοιγμα PROPO MOBILE — MANOL</a>
+<small>Επίλεξε την ίδια εφαρμογή από την οποία ξεκίνησες την πληρωμή. Αν δεν ανοίξει, επέστρεψε χειροκίνητα σε αυτή και έλεγξε την εκκρεμή παραγγελία. Μην ξεκινήσεις νέα αγορά.</small>
 <small>Η επιστροφή δεν αποτελεί απόδειξη πληρωμής. Μόνο ο ιδιωτικός server εγκρίνει την ενεργοποίηση.</small>
 </main>
 <script>
 (function(){
   var cancel=new URLSearchParams(location.search).get('status')==='cancel';
-  var route='propo-mobile-manol://paypal/'+(cancel?'cancel':'return');
-  document.getElementById('open').href=route;
+  var action=cancel?'cancel':'return';
+  document.getElementById('open').href='propo-mobile-manol://paypal/'+action;
+  document.getElementById('open-funnel').href='intent://paypal/'+action+'#Intent;scheme=propo-mobile-funnelqa;package=com.propo.mobile.funnelqa;end';
   if(cancel) document.querySelector('p').textContent='Η επιστροφή από το PayPal δεν επιβεβαιώνει χρέωση. Η διαδικασία ακυρώθηκε. Επιστροφή στην εφαρμογή χωρίς ενεργοποίηση.';
-  // Auto-attempt. Browser policy may require the explicit button above.
-  location.replace(route);
+  // Two installed QA packages can coexist. Require an explicit selection
+  // rather than automatically opening the wrong package. No payment proof
+  // or provider order parameters are passed to either app.
 }());
 </script>
 </body>
